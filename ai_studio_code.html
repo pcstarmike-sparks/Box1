@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#111827" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="My Project" />
+  <title>My Project Workspace</title>
+  <link id="faviconLink" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231D4ED8'/%3E%3Cpath d='M28 52 L43 67 L74 34' fill='none' stroke='%23FFFFFF' stroke-width='11' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link id="appleTouchIcon" rel="apple-touch-icon" href="" />
+  <link id="manifestLink" rel="manifest" href="" />
+  <style>
+    :root {
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --text: #0F172A;
+      --muted: #475569;
+      --border: #CBD5E1;
+      --border-strong: #0F172A;
+      --primary: #1D4ED8;
+      --primary-hover: #1E40AF;
+      --success: #15803D;
+      --success-bg: #DCFCE7;
+      --danger: #B91C1C;
+      --danger-bg: #FEE2E2;
+      --done-bg: #F1F5F9;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      font-size: 18px;
+      line-height: 1.45;
+    }
+
+    .app {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 16px 16px 88px;
+    }
+
+    /* Header */
+    .header-card {
+      background: var(--surface);
+      border: 2px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .title-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .project-title-input {
+      width: 100%;
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--text);
+      background: transparent;
+      border: 2px solid transparent;
+      border-radius: 10px;
+      padding: 6px 8px;
+      margin-left: -8px;
+    }
+
+    .project-title-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #EFF6FF;
+    }
+
+    .status-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .progress-text {
+      color: var(--text);
+    }
+
+    .save-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--success-bg);
+      color: var(--success);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .save-badge.warning {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    /* Add box */
+    .add-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+
+    textarea, input[type="text"] {
+      font-family: inherit;
+      font-size: 18px;
+      color: var(--text);
+    }
+
+    .add-textarea {
+      width: 100%;
+      min-height: 76px;
+      padding: 12px 14px;
+      border: 2px solid var(--border-strong);
+      border-radius: 12px;
+      resize: vertical;
+      background: #FFFFFF;
+      margin-bottom: 12px;
+    }
+
+    .add-textarea:focus,
+    .edit-textarea:focus,
+    .backup-textarea:focus {
+      outline: 3px solid #93C5FD;
+      border-color: var(--primary);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 52px;
+      padding: 12px 18px;
+      font-family: inherit;
+      font-size: 18px;
+      font-weight: 700;
+      border-radius: 12px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      text-align: center;
+      transition: transform 0.06s ease, background-color 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn:focus-visible {
+      outline: 3px solid #1D4ED8;
+      outline-offset: 2px;
+    }
+
+    .btn-full {
+      width: 100%;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: #FFFFFF;
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background: #F1F5F9;
+    }
+
+    .btn-danger-outline {
+      background: #FFFFFF;
+      color: var(--danger);
+      border-color: var(--danger);
+    }
+
+    .btn-danger-outline:hover {
+      background: var(--danger-bg);
+    }
+
+    .btn-small {
+      min-height: 46px;
+      padding: 8px 14px;
+      font-size: 16px;
+      border-radius: 10px;
+    }
+
+    /* Filter tabs */
+    .filter-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .filter-btn {
+      min-height: 48px;
+      padding: 8px 10px;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      background: var(--surface);
+      color: var(--text);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--text);
+      color: #FFFFFF;
+      border-color: var(--text);
+    }
+
+    /* Item list */
+    .item-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 24px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .item-card {
+      background: var(--surface);
+      border: 2px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 14px;
+    }
+
+    .item-card.done {
+      background: var(--done-bg);
+      border-color: var(--border);
+    }
+
+    .item-main {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .check-btn {
+      flex-shrink: 0;
+      width: 48px;
+      height: 48px;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      margin: -4px 0 -4px -6px;
+    }
+
+    .check-box {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      border: 3px solid var(--border-strong);
+      background: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 900;
+      color: #FFFFFF;
+    }
+
+    .item-card.done .check-box {
+      background: var(--success);
+      border-color: var(--success);
+    }
+
+    .item-text {
+      flex: 1;
+      min-width: 0;
+      font-size: 19px;
+      font-weight: 500;
+      padding-top: 4px;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .item-card.done .item-text {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .item-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .item-actions .btn {
+      flex: 1;
+    }
+
+    .edit-textarea {
+      width: 100%;
+      min-height: 90px;
+      padding: 12px;
+      border: 2px solid var(--primary);
+      border-radius: 10px;
+      resize: vertical;
+      margin-bottom: 10px;
+    }
+
+    .empty-state {
+      text-align: center;
+      background: var(--surface);
+      border: 2px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 28px 18px;
+      color: var(--muted);
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 24px;
+    }
+
+    /* Backup section */
+    .backup-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+
+    .backup-title {
+      margin: 0 0 6px 0;
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .backup-desc {
+      margin: 0 0 14px 0;
+      font-size: 16px;
+      color: var(--muted);
+    }
+
+    .backup-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 420px) {
+      .backup-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .clear-done-wrap {
+      margin-top: 12px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop[hidden] {
+      display: none;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 520px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 3px solid var(--border-strong);
+      border-radius: 18px;
+      padding: 20px;
+    }
+
+    .modal-title {
+      margin: 0 0 8px 0;
+      font-size: 22px;
+      font-weight: 800;
+    }
+
+    .modal-text {
+      margin: 0 0 14px 0;
+      font-size: 16px;
+      color: var(--muted);
+    }
+
+    .modal-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .backup-textarea {
+      width: 100%;
+      min-height: 130px;
+      padding: 12px;
+      border: 2px solid var(--border-strong);
+      border-radius: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 14px;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .checkbox-row input {
+      width: 24px;
+      height: 24px;
+      accent-color: var(--primary);
+    }
+
+    .feedback-box {
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .feedback-box.ok {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .feedback-box.err {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    /* Undo toast */
+    .toast {
+      position: fixed;
+      left: 16px;
+      right: 16px;
+      bottom: 16px;
+      max-width: 608px;
+      margin: 0 auto;
+      background: #0F172A;
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+      z-index: 90;
+    }
+
+    .toast[hidden] {
+      display: none;
+    }
+
+    .toast-btn {
+      min-height: 44px;
+      padding: 8px 16px;
+      border-radius: 10px;
+      border: none;
+      background: #60A5FA;
+      color: #0F172A;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <section class="header-card">
+      <label class="title-label" for="projectTitle">Project Name</label>
+      <input
+        id="projectTitle"
+        class="project-title-input"
+        type="text"
+        maxlength="80"
+        placeholder="My Project"
+      />
+      <div class="status-row">
+        <span id="progressText" class="progress-text">0 items</span>
+        <span id="saveBadge" class="save-badge">Saved automatically</span>
+      </div>
+    </section>
+
+    <section class="add-card">
+      <textarea
+        id="newItemInput"
+        class="add-textarea"
+        placeholder="Type a note, item, or step..."
+        aria-label="New note, item, or step"
+      ></textarea>
+      <button id="addBtn" type="button" class="btn btn-primary btn-full">
+        + Add Item
+      </button>
+    </section>
+
+    <nav class="filter-row" aria-label="Filter items">
+      <button type="button" class="filter-btn active" data-filter="all">All</button>
+      <button type="button" class="filter-btn" data-filter="todo">To Do</button>
+      <button type="button" class="filter-btn" data-filter="done">Done</button>
+    </nav>
+
+    <ul id="itemList" class="item-list"></ul>
+    <div id="emptyState" class="empty-state" hidden></div>
+
+    <section class="backup-card">
+      <h2 class="backup-title">Backup &amp; Transfer</h2>
+      <p class="backup-desc">
+        Your list saves automatically on this device. Export a backup to transfer it to a new phone.
+      </p>
+      <div class="backup-grid">
+        <button id="openExportBtn" type="button" class="btn btn-secondary">
+          Export Backup
+        </button>
+        <button id="openImportBtn" type="button" class="btn btn-secondary">
+          Import Backup
+        </button>
+      </div>
+      <div id="clearDoneWrap" class="clear-done-wrap" hidden>
+        <button id="clearDoneBtn" type="button" class="btn btn-danger-outline btn-full">
+          Remove All Checked Items
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Export Modal -->
+  <div id="exportModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="exportModalTitle" hidden>
+    <div class="modal-card">
+      <h2 id="exportModalTitle" class="modal-title">Export Backup</h2>
+      <p class="modal-text">
+        Save a backup file or copy the text below to send to your new phone (for example, by email or notes).
+      </p>
+      <div class="modal-stack">
+        <button id="downloadBackupBtn" type="button" class="btn btn-primary btn-full">
+          Download Backup File (.json)
+        </button>
+        <button id="copyBackupBtn" type="button" class="btn btn-secondary btn-full">
+          Copy Backup Text
+        </button>
+        <textarea id="exportText" class="backup-textarea" readonly aria-label="Backup text"></textarea>
+        <div id="exportFeedback" class="feedback-box ok" hidden></div>
+        <button id="closeExportBtn" type="button" class="btn btn-secondary btn-full">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Import Modal -->
+  <div id="importModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="importModalTitle" hidden>
+    <div class="modal-card">
+      <h2 id="importModalTitle" class="modal-title">Import Backup</h2>
+      <p class="modal-text">
+        Choose a saved backup file or paste your backup text below.
+      </p>
+      <div class="modal-stack">
+        <input id="importFileInput" type="file" accept=".json,.txt,application/json,text/plain" hidden />
+        <button id="chooseFileBtn" type="button" class="btn btn-secondary btn-full">
+          Choose Backup File
+        </button>
+        <textarea
+          id="importText"
+          class="backup-textarea"
+          placeholder="Or paste your backup text here..."
+          aria-label="Paste backup text"
+        ></textarea>
+        <label class="checkbox-row">
+          <input id="mergeImportCheck" type="checkbox" />
+          <span>Keep existing items and add backup items</span>
+        </label>
+        <div id="importFeedback" class="feedback-box" hidden></div>
+        <button id="restoreBackupBtn" type="button" class="btn btn-primary btn-full">
+          Restore Backup
+        </button>
+        <button id="closeImportBtn" type="button" class="btn btn-secondary btn-full">
+          Cancel
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Undo Toast -->
+  <div id="undoToast" class="toast" role="status" aria-live="polite" hidden>
+    <span id="toastMessage">Item deleted</span>
+    <button id="undoBtn" type="button" class="toast-btn">Undo</button>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "simple_project_workspace_v1";
+
+      // Generate a clean Home Screen icon & Web App Manifest automatically
+      function setupAppIcons() {
+        try {
+          const canvas = document.createElement("canvas");
+          canvas.width = 180;
+          canvas.height = 180;
+          const ctx = canvas.getContext("2d");
+          if (ctx) {
+            ctx.fillStyle = "#1D4ED8";
+            ctx.fillRect(0, 0, 180, 180);
+            ctx.strokeStyle = "#FFFFFF";
+            ctx.lineWidth = 20;
+            ctx.lineCap = "round";
+            ctx.lineJoin = "round";
+            ctx.beginPath();
+            ctx.moveTo(48, 94);
+            ctx.lineTo(76, 122);
+            ctx.lineTo(134, 60);
+            ctx.stroke();
+
+            const pngUrl = canvas.toDataURL("image/png");
+            document.getElementById("appleTouchIcon").href = pngUrl;
+
+            const manifest = {
+              name: "My Project Workspace",
+              short_name: "My Project",
+              start_url: ".",
+              display: "standalone",
+              background_color: "#F8FAFC",
+              theme_color: "#111827",
+              icons: [
+                {
+                  src: pngUrl,
+                  sizes: "180x180",
+                  type: "image/png"
+                }
+              ]
+            };
+            const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+            document.getElementById("manifestLink").href = URL.createObjectURL(blob);
+          }
+        } catch (e) {
+          // Ignore icon generation errors in restricted environments
+        }
+      }
+
+      // State
+      let state = {
+        projectTitle: "My Project",
+        items: []
+      };
+      let currentFilter = "all";
+      let editingId = null;
+      let lastDeleted = null;
+      let toastTimer = null;
+      let storageAvailable = true;
+
+      // Elements
+      const projectTitleInput = document.getElementById("projectTitle");
+      const progressText = document.getElementById("progressText");
+      const saveBadge = document.getElementById("saveBadge");
+      const newItemInput = document.getElementById("newItemInput");
+      const addBtn = document.getElementById("addBtn");
+      const filterBtns = document.querySelectorAll(".filter-btn");
+      const itemList = document.getElementById("itemList");
+      const emptyState = document.getElementById("emptyState");
+      const clearDoneWrap = document.getElementById("clearDoneWrap");
+      const clearDoneBtn = document.getElementById("clearDoneBtn");
+
+      const exportModal = document.getElementById("exportModal");
+      const openExportBtn = document.getElementById("openExportBtn");
+      const downloadBackupBtn = document.getElementById("downloadBackupBtn");
+      const copyBackupBtn = document.getElementById("copyBackupBtn");
+      const exportText = document.getElementById("exportText");
+      const exportFeedback = document.getElementById("exportFeedback");
+      const closeExportBtn = document.getElementById("closeExportBtn");
+
+      const importModal = document.getElementById("importModal");
+      const openImportBtn = document.getElementById("openImportBtn");
+      const chooseFileBtn = document.getElementById("chooseFileBtn");
+      const importFileInput = document.getElementById("importFileInput");
+      const importText = document.getElementById("importText");
+      const mergeImportCheck = document.getElementById("mergeImportCheck");
+      const importFeedback = document.getElementById("importFeedback");
+      const restoreBackupBtn = document.getElementById("restoreBackupBtn");
+      const closeImportBtn = document.getElementById("closeImportBtn");
+
+      const undoToast = document.getElementById("undoToast");
+      const toastMessage = document.getElementById("toastMessage");
+      const undoBtn = document.getElementById("undoBtn");
+
+      function makeId() {
+        return Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8);
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.items)) {
+              state.projectTitle = typeof parsed.projectTitle === "string" && parsed.projectTitle.trim()
+                ? parsed.projectTitle
+                : "My Project";
+              state.items = parsed.items.map(normalizeItem).filter(Boolean);
+            }
+          }
+        } catch (e) {
+          storageAvailable = false;
+          saveBadge.textContent = "Browser saving disabled";
+          saveBadge.classList.add("warning");
+        }
+      }
+
+      function saveState() {
+        if (!storageAvailable) return;
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          saveBadge.textContent = "Saved automatically";
+          saveBadge.classList.remove("warning");
+        } catch (e) {
+          saveBadge.textContent = "Could not save in browser";
+          saveBadge.classList.add("warning");
+        }
+      }
+
+      function normalizeItem(item) {
+        if (typeof item === "string") {
+          const clean = item.trim();
+          return clean ? { id: makeId(), text: clean, done: false, updatedAt: Date.now() } : null;
+        }
+        if (item && typeof item.text === "string") {
+          const clean = item.text.trim();
+          if (!clean) return null;
+          return {
+            id: typeof item.id === "string" && item.id ? item.id : makeId(),
+            text: clean,
+            done: Boolean(item.done),
+            updatedAt: typeof item.updatedAt === "number" ? item.updatedAt : Date.now()
+          };
+        }
+        return null;
+      }
+
+      function render() {
+        projectTitleInput.value = state.projectTitle;
+        document.title = state.projectTitle || "My Project Workspace";
+
+        const total = state.items.length;
+        const doneCount = state.items.filter((i) => i.done).length;
+        const todoCount = total - doneCount;
+
+        if (total === 0) {
+          progressText.textContent = "0 items";
+        } else {
+          progressText.textContent = `${doneCount} of ${total} done (${todoCount} left)`;
+        }
+
+        clearDoneWrap.hidden = doneCount === 0;
+
+        filterBtns.forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.filter === currentFilter);
+        });
+
+        const visibleItems = state.items.filter((item) => {
+          if (currentFilter === "todo") return !item.done;
+          if (currentFilter === "done") return item.done;
+          return true;
+        });
+
+        itemList.innerHTML = "";
+
+        if (visibleItems.length === 0) {
+          emptyState.hidden = false;
+          if (total === 0) {
+            emptyState.textContent = "No items yet. Type a note or step above and tap + Add Item.";
+          } else if (currentFilter === "todo") {
+            emptyState.textContent = "Nothing left to do! Great job.";
+          } else {
+            emptyState.textContent = "No checked items yet.";
+          }
+          return;
+        }
+
+        emptyState.hidden = true;
+
+        visibleItems.forEach((item) => {
+          const li = document.createElement("li");
+          li.className = "item-card" + (item.done ? " done" : "");
+
+          if (editingId === item.id) {
+            const editArea = document.createElement("textarea");
+            editArea.className = "edit-textarea";
+            editArea.value = item.text;
+            editArea.setAttribute("aria-label", "Edit item text");
+
+            const actionRow = document.createElement("div");
+            actionRow.className = "item-actions";
+
+            const saveBtn = document.createElement("button");
+            saveBtn.type = "button";
+            saveBtn.className = "btn btn-primary btn-small";
+            saveBtn.textContent = "Save";
+            saveBtn.addEventListener("click", () => {
+              const updated = editArea.value.trim();
+              if (!updated) {
+                editArea.focus();
+                return;
+              }
+              item.text = updated;
+              item.updatedAt = Date.now();
+              editingId = null;
+              saveState();
+              render();
+            });
+
+            const cancelBtn = document.createElement("button");
+            cancelBtn.type = "button";
+            cancelBtn.className = "btn btn-secondary btn-small";
+            cancelBtn.textContent = "Cancel";
+            cancelBtn.addEventListener("click", () => {
+              editingId = null;
+              render();
+            });
+
+            actionRow.appendChild(saveBtn);
+            actionRow.appendChild(cancelBtn);
+            li.appendChild(editArea);
+            li.appendChild(actionRow);
+            itemList.appendChild(li);
+
+            editArea.focus();
+            return;
+          }
+
+          const mainRow = document.createElement("div");
+          mainRow.className = "item-main";
+
+          const checkBtn = document.createElement("button");
+          checkBtn.type = "button";
+          checkBtn.className = "check-btn";
+          checkBtn.setAttribute("aria-pressed", String(item.done));
+          checkBtn.setAttribute("aria-label", item.done ? "Mark as not done" : "Mark as done");
+          checkBtn.addEventListener("click", () => {
+            item.done = !item.done;
+            item.updatedAt = Date.now();
+            saveState();
+            render();
+          });
+
+          const checkBox = document.createElement("span");
+          checkBox.className = "check-box";
+          checkBox.textContent = item.done ? "✓" : "";
+          checkBtn.appendChild(checkBox);
+
+          const textDiv = document.createElement("div");
+          textDiv.className = "item-text";
+          textDiv.textContent = item.text;
+
+          mainRow.appendChild(checkBtn);
+          mainRow.appendChild(textDiv);
+
+          const actionRow = document.createElement("div");
+          actionRow.className = "item-actions";
+
+          const editBtn = document.createElement("button");
+          editBtn.type = "button";
+          editBtn.className = "btn btn-secondary btn-small";
+          editBtn.textContent = "Edit";
+          editBtn.addEventListener("click", () => {
+            editingId = item.id;
+            render();
+          });
+
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "btn btn-danger-outline btn-small";
+          delBtn.textContent = "Delete";
+          delBtn.addEventListener("click", () => {
+            const index = state.items.findIndex((x) => x.id === item.id);
+            if (index !== -1) {
+              lastDeleted = { item: { ...item }, index };
+              state.items.splice(index, 1);
+              if (editingId === item.id) editingId = null;
+              saveState();
+              render();
+              showUndoToast("Item removed");
+            }
+          });
+
+          actionRow.appendChild(editBtn);
+          actionRow.appendChild(delBtn);
+
+          li.appendChild(mainRow);
+          li.appendChild(actionRow);
+          itemList.appendChild(li);
+        });
+      }
+
+      function addItem() {
+        const text = newItemInput.value.trim();
+        if (!text) {
+          newItemInput.focus();
+          return;
+        }
+        state.items.unshift({
+          id: makeId(),
+          text,
+          done: false,
+          updatedAt: Date.now()
+        });
+        newItemInput.value = "";
+        saveState();
+        render();
+        newItemInput.focus();
+      }
+
+      function showUndoToast(message) {
+        toastMessage.textContent = message;
+        undoToast.hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          undoToast.hidden = true;
+          lastDeleted = null;
+        }, 6000);
+      }
+
+      function getBackupString() {
+        return JSON.stringify(
+          {
+            app: "SimpleProjectWorkspace",
+            version: 1,
+            exportedAt: new Date().toISOString(),
+            projectTitle: state.projectTitle,
+            items: state.items
+          },
+          null,
+          2
+        );
+      }
+
+      function showImportFeedback(msg, isError) {
+        importFeedback.textContent = msg;
+        importFeedback.className = "feedback-box " + (isError ? "err" : "ok");
+        importFeedback.hidden = false;
+      }
+
+      function parseAndRestore(rawText) {
+        const trimmed = rawText.trim();
+        if (!trimmed) {
+          showImportFeedback("Please choose a backup file or paste your backup text first.", true);
+          return;
+        }
+
+        let importedTitle = null;
+        let importedItems = [];
+
+        try {
+          const parsed = JSON.parse(trimmed);
+          if (Array.isArray(parsed)) {
+            importedItems = parsed.map(normalizeItem).filter(Boolean);
+          } else if (parsed && Array.isArray(parsed.items)) {
+            if (typeof parsed.projectTitle === "string" && parsed.projectTitle.trim()) {
+              importedTitle = parsed.projectTitle.trim();
+            }
+            importedItems = parsed.items.map(normalizeItem).filter(Boolean);
+          } else {
+            showImportFeedback("That JSON file does not contain a valid list of items.", true);
+            return;
+          }
+        } catch (err) {
+          if (trimmed.startsWith("{") || trimmed.startsWith("[")) {
+            showImportFeedback("That backup text looks incomplete. Make sure you copied all of it.", true);
+            return;
+          }
+          // Fallback: allow pasting plain line-by-line notes or markdown checklists
+          importedItems = trimmed
+            .split(/\r?\n/)
+            .map((line) => {
+              const isDone = /^\s*(?:[-*•]\s*)?\[[xX]\]/.test(line);
+              const clean = line.replace(/^\s*(?:[-*•]\s*)?(?:\[[ xX]?\]\s*)?/, "").trim();
+              if (!clean) return null;
+              return {
+                id: makeId(),
+                text: clean,
+                done: isDone,
+                updatedAt: Date.now()
+              };
+            })
+            .filter(Boolean);
+        }
+
+        if (importedItems.length === 0) {
+          showImportFeedback("No items were found in that backup.", true);
+          return;
+        }
+
+        if (mergeImportCheck.checked) {
+          const existingIds = new Set(state.items.map((i) => i.id));
+          importedItems.forEach((item) => {
+            if (existingIds.has(item.id)) {
+              item.id = makeId();
+            }
+            state.items.push(item);
+          });
+        } else {
+          state.items = importedItems;
+          if (importedTitle) {
+            state.projectTitle = importedTitle;
+          }
+        }
+
+        editingId = null;
+        saveState();
+        render();
+        importModal.hidden = true;
+        importText.value = "";
+        importFeedback.hidden = true;
+      }
+
+      // Events
+      projectTitleInput.addEventListener("input", () => {
+        state.projectTitle = projectTitleInput.value || "My Project";
+        document.title = state.projectTitle;
+        saveState();
+      });
+
+      addBtn.addEventListener("click", addItem);
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          currentFilter = btn.dataset.filter;
+          render();
+        });
+      });
+
+      undoBtn.addEventListener("click", () => {
+        if (lastDeleted) {
+          state.items.splice(lastDeleted.index, 0, lastDeleted.item);
+          lastDeleted = null;
+          undoToast.hidden = true;
+          clearTimeout(toastTimer);
+          saveState();
+          render();
+        }
+      });
+
+      clearDoneBtn.addEventListener("click", () => {
+        if (confirm("Remove all checked-off items?")) {
+          state.items = state.items.filter((i) => !i.done);
+          saveState();
+          render();
+        }
+      });
+
+      // Export modal events
+      openExportBtn.addEventListener("click", () => {
+        exportText.value = getBackupString();
+        exportFeedback.hidden = true;
+        exportModal.hidden = false;
+      });
+
+      closeExportBtn.addEventListener("click", () => {
+        exportModal.hidden = true;
+      });
+
+      downloadBackupBtn.addEventListener("click", () => {
+        const dateStamp = new Date().toISOString().slice(0, 10);
+        const safeName = (state.projectTitle || "my-project")
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, "-")
+          .replace(/^-|-$/g, "") || "my-project";
+        const blob = new Blob([getBackupString()], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `${safeName}-backup-${dateStamp}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        exportFeedback.textContent = "Backup file downloaded.";
+        exportFeedback.hidden = false;
+      });
+
+      copyBackupBtn.addEventListener("click", async () => {
+        const text = getBackupString();
+        try {
+          await navigator.clipboard.writeText(text);
+          exportFeedback.textContent = "Backup text copied! Paste it into Notes or Email.";
+          exportFeedback.hidden = false;
+        } catch (e) {
+          exportText.focus();
+          exportText.select();
+          document.execCommand("copy");
+          exportFeedback.textContent = "Backup text selected/copied.";
+          exportFeedback.hidden = false;
+        }
+      });
+
+      // Import modal events
+      openImportBtn.addEventListener("click", () => {
+        importFeedback.hidden = true;
+        importModal.hidden = false;
+      });
+
+      closeImportBtn.addEventListener("click", () => {
+        importModal.hidden = true;
+      });
+
+      chooseFileBtn.addEventListener("click", () => {
+        importFileInput.click();
+      });
+
+      importFileInput.addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          importText.value = String(reader.result || "");
+          showImportFeedback("File loaded. Tap 'Restore Backup' below to apply it.", false);
+        };
+        reader.onerror = () => {
+          showImportFeedback("Could not read that file.", true);
+        };
+        reader.readAsText(file);
+        importFileInput.value = "";
+      });
+
+      restoreBackupBtn.addEventListener("click", () => {
+        parseAndRestore(importText.value);
+      });
+
+      // Close modals on backdrop tap
+      exportModal.addEventListener("click", (e) => {
+        if (e.target === exportModal) exportModal.hidden = true;
+      });
+      importModal.addEventListener("click", (e) => {
+        if (e.target === importModal) importModal.hidden = true;
+      });
+
+      // Init
+      setupAppIcons();
+      loadState();
+      render();
+    })();
+  </script>
+</body>
+</html>
